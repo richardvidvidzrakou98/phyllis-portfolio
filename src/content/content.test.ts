@@ -15,7 +15,7 @@ test('profile contains authoritative identity, concise credential, and contact f
   assert.equal(profile.location, 'Accra, Ghana');
   assert.equal(profile.email, 'dansophyllis4@gmail.com');
   assert.equal(profile.phone, '+233 20 523 2877');
-  assert.equal(profile.portraitPath, '/images/portrait/phyllis.webp');
+  assert.match(profile.portraitPath, /image\.png$/);
 });
 
 test('projects match the four verified cloud and DevOps builds without fabricated URLs', () => {
@@ -33,8 +33,8 @@ test('projects match the four verified cloud and DevOps builds without fabricate
   }
 });
 
-test('skills and contact links preserve verified entries without fabricated socials', () => {
+test('skills and contact links preserve verified entries and supplied social profiles', () => {
   assert.equal(skillGroups.length, 5);
   assert.equal(contactLinks.length, 3);
-  assert.equal(optionalSocialLinks.length, 0);
+  assert.equal(optionalSocialLinks.length, 3);
 });

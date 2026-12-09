@@ -1,4 +1,5 @@
 import type { ContactLink, Profile } from '../types';
+import portraitPath from '../assets/projects/image.png';
 
 export const profile: Profile = {
   name: 'Phyllis Ofosu Danso',
@@ -14,7 +15,7 @@ export const profile: Profile = {
   location: 'Accra, Ghana',
   email: 'dansophyllis4@gmail.com',
   phone: '+233 20 523 2877',
-  portraitPath: '/images/portrait/phyllis.webp',
+  portraitPath,
   portraitAlt: 'Portrait of Phyllis Ofosu Danso',
 };
 
@@ -41,8 +42,26 @@ export const contactLinks: readonly ContactLink[] = [
   },
 ];
 
-/**
- * Optional verified social profiles (LinkedIn, GitHub, etc.) may be added here
- * only if explicitly supplied.
- */
-export const optionalSocialLinks: readonly ContactLink[] = [];
+export const optionalSocialLinks: readonly ContactLink[] = [
+  {
+    id: 'x',
+    label: 'X',
+    kind: 'website',
+    href: 'https://x.com/dansowaaaaa',
+    displayValue: '@dansowaaaaa',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    kind: 'linkedin',
+    href: 'https://www.linkedin.com/in/phyllisdanso/',
+    displayValue: '/in/phyllisdanso/',
+  },
+  {
+    id: 'github',
+    label: 'GitHub',
+    kind: 'github',
+    href: 'https://github.com/dansowaaaa',
+    displayValue: 'dansowaaaa',
+  },
+];

@@ -17,37 +17,29 @@ function PortraitEnvironment({
   readonly onPortraitError: () => void;
 }) {
   return (
-    <div className="relative flex h-full w-full items-end justify-center overflow-hidden">
-      {/* Subtle tonal atmospheric lighting behind portrait */}
+    <div className="hero-portrait-environment relative grid h-full w-full place-items-center">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="hero-portrait-atmosphere pointer-events-none absolute inset-[4%] rounded-full border border-line-subtle"
         style={{
           background:
-            'radial-gradient(circle at 52% 45%, var(--atmosphere) 0%, var(--atmosphere-secondary) 46%, transparent 74%)',
-          opacity: 0.78,
+            'radial-gradient(circle at 50% 42%, var(--atmosphere) 0%, var(--atmosphere-secondary) 56%, transparent 71%)',
+          opacity: 0.55,
         }}
       />
 
       {!portraitFailed ? (
-        <div className="relative h-full w-full">
+        <div className="hero-portrait-frame relative aspect-square w-[84%] overflow-hidden rounded-full border border-line bg-surface-raised shadow-[var(--shadow-spatial)]">
           <img
             src={profile.portraitPath}
             alt={profile.portraitAlt}
             loading="eager"
             decoding="async"
             onError={onPortraitError}
-            className="h-full w-full object-cover object-top"
-            style={{
-              maskImage:
-                'radial-gradient(ellipse 84% 88% at 52% 45%, black 58%, transparent 100%)',
-              WebkitMaskImage:
-                'radial-gradient(ellipse 84% 88% at 52% 45%, black 58%, transparent 100%)',
-            }}
+            className="hero-portrait-image h-full w-full object-cover object-[50%_20%] grayscale"
           />
         </div>
       ) : (
-        /* Restrained architectural light composition reserving natural space for supplied portrait */
         <div
           role="img"
           aria-label="Atmospheric portrait composition ready for supplied photograph"
@@ -55,7 +47,7 @@ function PortraitEnvironment({
         >
           <svg
             viewBox="0 0 480 540"
-            className="h-full w-full max-h-[500px] select-none"
+            className="h-[84%] w-[84%] select-none"
             aria-hidden="true"
           >
             <defs>
@@ -134,7 +126,7 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
       aria-labelledby="hero-greeting"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-x-clip pt-24 pb-10 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
+      className="hero-section relative overflow-x-clip pt-24 pb-10 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
       {/* Environmental atmospheric backdrop blending portrait and typography into one space */}
       <div
@@ -148,34 +140,36 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
       />
 
       <div className="page-container relative z-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="hero-layout grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Primary typography and identity */}
-          <div className="min-w-0 lg:col-span-6 xl:col-span-6">
-            <motion.h1
-              id="hero-greeting"
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.6,
-                ease: ease.reveal,
-              }}
-              className="type-hero text-ink"
-            >
-              Hi, I&apos;m Phyllis.
-            </motion.h1>
+          <div className="hero-copy min-w-0 lg:col-span-6 xl:col-span-6">
+            <div className="hero-identity">
+              <motion.h1
+                id="hero-greeting"
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.6,
+                  ease: ease.reveal,
+                }}
+                className="type-hero text-ink"
+              >
+                Hi, I&apos;m Phyllis.
+              </motion.h1>
 
-            <motion.p
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.55,
-                delay: reducedMotion ? 0 : 0.12,
-                ease: ease.reveal,
-              }}
-              className="type-heading mt-4 sm:mt-5 text-secondary"
-            >
-              Product thinking. Cloud technology.
-            </motion.p>
+              <motion.p
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.55,
+                  delay: reducedMotion ? 0 : 0.12,
+                  ease: ease.reveal,
+                }}
+                className="hero-tagline type-heading mt-4 sm:mt-5 text-secondary"
+              >
+                Product thinking. Cloud technology.
+              </motion.p>
+            </div>
 
             <motion.p
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
@@ -185,7 +179,7 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
                 delay: reducedMotion ? 0 : 0.18,
                 ease: ease.reveal,
               }}
-              className="type-body mt-4 sm:mt-5 max-w-[36rem] text-secondary"
+              className="hero-description type-body mt-4 sm:mt-5 max-w-[36rem] text-secondary"
             >
               Exploring cloud infrastructure, automation and DevOps with a product-focused
               perspective.
@@ -199,7 +193,7 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
                 delay: reducedMotion ? 0 : 0.24,
                 ease: ease.reveal,
               }}
-              className="mt-7 sm:mt-10"
+              className="hero-action mt-7 sm:mt-10"
             >
               <button
                 type="button"
@@ -216,11 +210,11 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
             </motion.div>
           </div>
 
-          {/* Integrated portrait environment: compact horizontal studio band on mobile if supplied, asymmetric layered scene on desktop */}
+          {/* Portrait follows the headline on compact screens and occupies the right column on desktop. */}
           <div
             className={`${
               portraitFailed ? 'hidden lg:block' : 'block'
-            } lg:col-span-6 xl:col-span-6 spatial-stage`}
+            } hero-portrait lg:col-span-6 xl:col-span-6 spatial-stage`}
           >
             <motion.div
               initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
@@ -240,7 +234,7 @@ export function HeroSection({ onExploreWork }: HeroSectionProps) {
                       rotateY: spring.spatial,
                     }
               }
-              className="relative mx-auto h-[240px] sm:h-[300px] lg:h-[460px] xl:h-[520px] w-full max-w-[560px]"
+              className="hero-portrait-stage relative mx-auto h-[260px] w-full max-w-[340px] sm:h-[340px] sm:max-w-[400px] lg:ml-auto lg:mr-0 lg:h-[460px] lg:max-w-[460px] xl:h-[520px] xl:max-w-[520px]"
             >
               <PortraitEnvironment
                 portraitFailed={portraitFailed}
