@@ -1,0 +1,91 @@
+:root {
+  --font-family-display:
+    "Plus Jakarta Sans Variable",
+    system-ui,
+    sans-serif;
+
+  --font-family-body:
+    "DM Sans Variable",
+    system-ui,
+    sans-serif;
+
+  --text-hero: clamp(2.5rem, 5.8vw, 5.5rem);
+  --text-display: clamp(2rem, 4.2vw, 4rem);
+  --text-heading: clamp(1.5rem, 2.8vw, 2.5rem);
+  --text-subheading: clamp(1.125rem, 1.8vw, 1.5rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+}
+
+.type-hero {
+  font-family: var(--font-family-display);
+  font-size: var(--text-hero);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.type-display {
+  font-family: var(--font-family-display);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.type-heading {
+  font-family: var(--font-family-display);
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.type-subheading {
+  font-family: var(--font-family-body);
+  font-size: var(--text-subheading);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.type-body {
+  font-family: var(--font-family-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+}
+
+.type-small {
+  font-family: var(--font-family-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+.type-caption {
+  font-family: var(--font-family-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --text-hero: clamp(2.4rem, 10vw, 3.5rem);
+    --text-display: clamp(1.85rem, 7.5vw, 2.75rem);
+    --text-heading: clamp(1.375rem, 5vw, 1.875rem);
+  }
+
+  .type-hero {
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+}
